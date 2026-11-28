@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="fa-build" content="20261128-1730">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fa Focus - Study Checklist &amp; Focus Timer</title>
@@ -2253,6 +2254,8 @@ body.hm #viewDay{display:none!important}
 .dvsub{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px;font-size:.78rem;color:var(--mut)}
 .dvsub input[type=date]{margin:0;padding:5px 8px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;font:inherit;font-size:.78rem}
 #dvSum{flex:1 1 100%;line-height:1.55}
+body:has(#viewDay:not([hidden])) main{max-width:none;padding-left:clamp(10px,2vw,32px);padding-right:clamp(10px,2vw,32px)}.dvscroll{max-height:calc(100vh - 230px);min-height:420px}
+@media(min-width:900px){main,body.wk main,body.tm main,body:has(#viewDay:not([hidden])) main{max-width:none!important;padding-left:clamp(16px,2.5vw,48px);padding-right:clamp(16px,2.5vw,48px)}}
 .dvmain{display:flex;gap:8px;align-items:flex-start}
 .dvv{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
 .dvv button{width:48px;padding:9px 0;border:1px solid var(--bd);background:var(--card);color:var(--mut);border-radius:11px;font:inherit;font-size:.72rem;font-weight:700;cursor:pointer;line-height:1}
@@ -2659,6 +2662,9 @@ if((location.hash||"").replace("#","")==="day")showTab("day");
 window.dvRender=dvRender;window.openImport=openImport;
 })();
 </script>
+<script>(function(){try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(x){x.unregister()})});if(window.caches)caches.keys().then(function(k){k.forEach(function(x){caches.delete(x)})});
+var me=(document.querySelector('meta[name=fa-build]')||{}).content;
+fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="fa-build" content="([^"]+)"/);if(m&&m[1]!==me&&!sessionStorage.getItem('fa-rl-'+m[1])){sessionStorage.setItem('fa-rl-'+m[1],'1');location.replace(location.pathname+'?v='+m[1])}}).catch(function(){})}catch(e){}})();</script>
 </body>
 </html>
 <script>
