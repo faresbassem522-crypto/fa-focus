@@ -2798,5 +2798,9 @@ secs.forEach(function(d){v.appendChild(d)});
 #spPanel .spf{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .spbox:empty{display:none}
 .spbox iframe{width:100%;border:0;border-radius:14px;display:block;background:#000}
-</style></body>
+</style><style id="calfix">.dvscroll{max-height:none!important;min-height:0!important}.dvinner{padding-bottom:18px}body{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))!important}</style>
+<script>(function(){function fit(){try{var s=document.getElementById("dvScroll"),n=document.getElementById("bnav");if(!s)return;var nh=n?n.offsetHeight:70,t=document.querySelector(".top"),tb=t?Math.max(0,t.getBoundingClientRect().bottom):0,h=Math.max(240,Math.round(window.innerHeight-nh-tb-44));s.style.height=h+"px";var v=document.getElementById("viewDay"),vis=!!(v&&!v.hidden);if(vis&&!fit.was){setTimeout(function(){var r=s.getBoundingClientRect(),tt=document.querySelector(".top"),b2=tt?tt.getBoundingClientRect().bottom:0;window.scrollTo({top:Math.max(0,window.scrollY+r.top-b2-8)});setTimeout(fit,250);setTimeout(fit,700)},150)}fit.was=vis}catch(e){}}
+window.addEventListener("resize",fit);window.addEventListener("orientationchange",fit);setInterval(fit,700);fit()})();</script>
+
+</body>
 </html>
