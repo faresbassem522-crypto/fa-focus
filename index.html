@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="fa-build" content="20261128-1830">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="fa-build" content="20261128-1850">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fa Focus - Study Checklist &amp; Focus Timer</title>
@@ -279,7 +279,7 @@ details.wsec .wcard:first-child{border-top:0}
 <div id="wChips"></div><select id="wTask"></select>
 <label id="wDoneRow" class="wl" hidden><input type="checkbox" id="wDone"> Mark this task done when I finish</label>
 <div class="wbtns"><button id="wMain">▶ Start studying</button><button id="wFin" hidden>■ Finish &amp; save</button></div>
-<button id="wCancel" class="lnk" hidden>Cancel session</button><a id="wPl" class="sbtn" target="_blank" rel="noopener noreferrer" hidden>🎧 Open study playlist on Spotify</a><div id="wMsg" class="wst"></div><button id="wTen" class="fbtn">▶ Just 10 minutes (start small)</button><button id="fxOpen" class="fbtn">🎯 Focus screen (one task only)</button></div>
+<button id="wCancel" class="lnk" hidden>Cancel session</button><button id="wPl" class="sbtn" hidden>🎧 Study music</button><div id="wMsg" class="wst"></div><button id="wTen" class="fbtn">▶ Just 10 minutes (start small)</button><button id="fxOpen" class="fbtn">🎯 Focus screen (one task only)</button></div>
 <div class="wcard"><div class="wgrid"><div><b id="wT">0m</b><span>Studied</span></div><div><b id="wB">0m</b><span>Breaks</span></div><div><b id="wF">0%</b><span>Focus</span></div><div><b id="wN">0</b><span>Sessions</span></div></div>
 <div class="wpb"><i id="wPb"></i></div><div id="wPlan" class="wst"></div><div class="wpb"><i id="wGb"></i></div><div id="wGoalT" class="wst"></div><div id="wSplit" class="wst"></div></div>
 <div class="wcard" id="wRwCard"><b>🎬 Long break</b><div id="wRwTxt" class="wst" style="text-align:left"></div><div class="wpb"><i id="wRwBar"></i></div><div id="wRwLine" class="wst"></div><button id="wRwGo" class="sbtn" hidden>▶ Start long break</button></div>
@@ -323,7 +323,7 @@ details.wsec .wcard:first-child{border-top:0}
 <label class="wl"><input type="checkbox" id="rwA"> Start the long break automatically when it is earned</label>
 <div class="wst" style="text-align:left">Only Stopwatch study time counts, not breaks. Time while the page was not running (gaps over 5 minutes) is not counted.</div>
 <button class="sbtn" id="rwReset">Reset progress to zero</button></div>
-<div class="wcard"><b>🎧 Study playlist</b><div class="srow"><input type="url" id="sPl" placeholder="https://open.spotify.com/playlist/..."></div><div class="wst" style="text-align:left">Paste a Spotify link. A button in the Stopwatch tab opens it.</div></div>
+<div class="wcard"><b>🎧 Study playlist</b><div class="srow"><input type="url" id="sPl" placeholder="https://open.spotify.com/playlist/..."></div><div class="wst" style="text-align:left">Paste a Spotify link (playlist, album or track). It plays inside the app: Stopwatch tab or focus screen → 🎧 Study music.</div><div id="sPlBox" class="spbox"></div><div class="wst" style="text-align:left;font-size:.78rem">Full songs play only if you are signed in to Spotify in this browser. Otherwise Spotify plays 30-second previews. The link must be public.</div></div>
 <div class="wcard"><b>🎓 Exam countdown</b><div class="srow"><span>First exam day</span><input type="date" id="sExD"><input type="time" id="sExT"></div><div class="wst" style="text-align:left">Egypt time. Starts at 21 June 2027; change it here if the official date or time changes.</div></div>
 <div class="wcard"><b>🌅 Your day</b><div class="wst" style="text-align:left">Choose when your day starts and when it ends (Egypt time). The Chair Timer only runs between these two times. The Stopwatch is always free. You can change this 2 times a day.</div>
 <div class="srow"><span>Day starts</span><input type="time" id="dyS"><span>Day ends</span><input type="time" id="dyE"></div>
@@ -349,7 +349,8 @@ details.wsec .wcard:first-child{border-top:0}
 <div id="fx" hidden><div class="fxbox"><button id="fxExit" class="lnk" style="margin:0 auto 8px">✕ Exit focus</button>
 <select id="fxTask"></select><div id="fxState" class="wst">Ready</div><div id="fxBig">00:00:00</div><div id="fxFocus" class="wst"></div><div id="fxSub" class="wst"></div>
 <div class="wbtns"><button id="fxMain">▶ Start studying</button><button id="fxFin" hidden>■ Finish &amp; save</button></div>
-<button id="fxTen" class="sbtn" style="margin-top:12px">▶ Just 10 minutes</button><ul id="fxSubs"></ul></div></div>
+<button id="fxTen" class="sbtn" style="margin-top:12px">▶ Just 10 minutes</button><button id="fxMusic" class="sbtn" style="margin-top:8px">🎧 Study music</button><ul id="fxSubs"></ul></div></div>
+<div id="spPanel" hidden><div class="sph"><b>🎧 Study music</b><span class="spr"><button id="spSize" class="lnk">Show list</button><button id="spClose" class="lnk">✕ Close</button></span></div><div id="spBox" class="spbox"></div><div class="spf"><a id="spOpen" class="lnk" target="_blank" rel="noopener noreferrer">Open in Spotify ↗</a><span class="wst" style="margin:0;font-size:.76rem">Plays inside the app</span></div></div>
 <div id="toast" hidden></div>
 <template id="timerTpl"><style>.sdel{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.15rem;padding:0 6px;margin-left:4px;line-height:1}
 .sdel:hover{color:var(--danger)}
@@ -1153,8 +1154,39 @@ function freeRender(){var on=freeOn();["fbC"].forEach(function(i){var b=$(i);b.c
 function setFree(on){W.set.freeDay=on?logicalDay():"";wsave();freeRender();wRender();if(window.__chair)window.__chair.refresh();toast(on?"Free mode is on until midnight.":"Free mode is off. Your day hours are active again.")}
 function freeTap(){if(freeOn())setFree(false);else ask("Turn on free mode? Your day hours are ignored until midnight.",function(){setFree(true)})}
 $("fbC").onclick=freeTap;
-function plRender(){var u=W.set.playlist||"",a=$("wPl"),ok=/^https:\/\/open\.spotify\.com\//.test(u);a.hidden=!ok;if(ok)a.href=u}
-$("sPl").onchange=function(){var v=this.value.trim().split("?")[0];if(v&&!/^https:\/\/open\.spotify\.com\//.test(v)){toast("Please paste a link that starts with https://open.spotify.com/");this.value=W.set.playlist||"";return}W.set.playlist=v;this.value=v;wsave();plRender()};
+/* ---- Spotify: play inside the app (embed) ---- */
+function spParse(u){if(!u)return null;u=String(u).trim();
+ var m=u.match(/^spotify:(playlist|album|track|artist|episode|show):([A-Za-z0-9]+)/);var k,i;
+ if(m){k=m[1];i=m[2]}
+ else{var mm=u.match(/^https?:\/\/open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track|artist|episode|show)\/([A-Za-z0-9]+)/i);
+  if(!mm)return null;k=mm[1].toLowerCase();i=mm[2]}
+ return {kind:k,id:i,url:"https://open.spotify.com/"+k+"/"+i,
+  embed:"https://open.spotify.com/embed/"+k+"/"+i+"?utm_source=generator&theme=0",
+  h:(k==="track"?152:(k==="episode"?232:352))}}
+function spFrame(u,h){var p=spParse(u);if(!p)return null;var f=document.createElement("iframe");
+ f.src=p.embed;f.width="100%";f.height=h||p.h;f.loading="lazy";f.title="Spotify player";
+ f.setAttribute("frameborder","0");f.setAttribute("allowfullscreen","");
+ f.setAttribute("allow","autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
+ f.style.border="0";f.style.borderRadius="14px";f.style.display="block";f.style.width="100%";return f}
+function spFill(box,u,h){if(!box)return;var p=spParse(u),want=p?p.embed:"",
+ cur=box.firstChild?box.firstChild.getAttribute("src"):"";
+ if(cur===want)return;box.innerHTML="";if(p)box.appendChild(spFrame(u,h))}
+function spShow(){var p=spParse(W.set.playlist||"");
+ if(!p){toast("Add a Spotify link first: Settings \u2192 \ud83c\udfa7 Study playlist.");return}
+ var narrow=(window.innerWidth||999)<600,h=narrow?152:p.h;
+ $("spOpen").href=p.url;spFill($("spBox"),W.set.playlist,h);
+ $("spSize").textContent=narrow?"Show list":"Compact";$("spPanel").hidden=false}
+function plRender(){var u=W.set.playlist||"",p=spParse(u),b=$("wPl");if(b)b.hidden=!p;
+ spFill($("sPlBox"),u,152);
+ var pn=$("spPanel");if(pn&&!pn.hidden)spFill($("spBox"),u)}
+$("wPl").onclick=spShow;if($("fxMusic"))$("fxMusic").onclick=spShow;
+$("spClose").onclick=function(){$("spPanel").hidden=true};
+$("spSize").onclick=function(){var p=spParse(W.set.playlist||""),f=$("spBox").firstChild;if(!p||!f)return;
+ var cur=parseInt(f.getAttribute("height"),10)||p.h,nh=cur>160?152:p.h;
+ f.setAttribute("height",nh);f.style.height=nh+"px";this.textContent=cur>160?"Show list":"Compact"};
+$("sPl").onchange=function(){var v=this.value.trim(),p=spParse(v);
+ if(v&&!p){toast("Please paste a Spotify link that starts with https://open.spotify.com/");this.value=W.set.playlist||"";return}
+ W.set.playlist=p?p.url:"";this.value=W.set.playlist;wsave();plRender()};
 /* ---- weekly schedule (Sat to Fri) ---- */
 var wkStart=null;
 function weekStartOf(iso){var k=(new Date(iso+"T00:00:00Z").getUTCDay()+1)%7;return addD(iso,-k)}
@@ -2202,14 +2234,18 @@ if(vs){var ac=el("div","wcard",null);ac.id="accCard";vs.insertBefore(ac,vs.first
  (function(){var fb=window.__fb||{};
   ac.appendChild(el("b",null,{textContent:"\u2601\uFE0F Account & sync"}));
    var st=el("div","wst",{textContent:"Loading\u2026"});st.style.textAlign="left";ac.appendChild(st);
+   var startBtn=null;
+   var addStart=function(){if(!startBtn){startBtn=el("button","sbtn",{textContent:"\ud83c\udfe0 Open the start screen"});
+     startBtn.style.marginTop="10px";startBtn.style.width="100%";startBtn.onclick=function(){showSplash(true,true)}};
+    if(!startBtn.parentNode)ac.appendChild(startBtn)};
    var fill=function(){
-    if(!fb.configured){st.textContent="Not set up. Your progress is saved on this device only. To sync across devices, tap \u2018Set up cloud sync\u2019 on the start screen.";return}
+    if(!fb.configured){st.textContent="Not set up. Your progress is saved on this device only. Use the button below to open the start screen and set up cloud sync.";addStart();return}
     if(!fb.uid()){st.textContent="Cloud sync is configured but you are not signed in.";
      var gi=el("button","sbtn",{textContent:"\uD83D\uDD11 Sign in with Google"});gi.style.marginTop="8px";
-     gi.onclick=function(){gi.disabled=true;fb.signIn().catch(function(e){gi.disabled=false;st.textContent=e&&e.code?("Sign-in failed ("+e.code+"). Take a screenshot and send it."):e&&e.message&&/no-config/.test(e.message)?"Sync needs the app\u2019s web link (https), it can\u2019t sign in from a saved file":"Sign-in failed, please try again"})};ac.appendChild(gi);return}
+     gi.onclick=function(){gi.disabled=true;fb.signIn().catch(function(e){gi.disabled=false;st.textContent=e&&e.code?("Sign-in failed ("+e.code+"). Take a screenshot and send it."):e&&e.message&&/no-config/.test(e.message)?"Sync needs the app\u2019s web link (https), it can\u2019t sign in from a saved file":"Sign-in failed, please try again"})};ac.appendChild(gi);addStart();return}
     var u=fb.user();st.textContent="Signed in as "+((u&&u.email)||"your Google account")+". Progress syncs across your devices.";
     var so=el("button","sbtn",{textContent:"Sign out / \u062a\u0633\u062c\u064a\u0644 \u062e\u0631\u0648\u062c"});so.style.marginTop="10px";so.style.width="100%";so.style.background="#ef6a5f";so.style.color="#fff";so.style.fontWeight="700";
-    so.onclick=function(){fb.signOut().then(function(){location.hash="splash";location.reload()})};ac.appendChild(so)};
+    so.onclick=function(){fb.signOut().then(function(){location.hash="splash";location.reload()})};ac.appendChild(so);addStart()};
    if(fb.whenReady)fb.whenReady().then(fill);else fill()})();
  }
 
@@ -2218,7 +2254,8 @@ function parseFbCfg(t){if(!t)return null;var cfg={},m,re=/([a-zA-Z]+)["\u0027]?\
  return cfg.apiKey&&cfg.projectId&&cfg.appId?cfg:null}
 
 /* ---- splash / entry screen ---- */
-function showSplash(force){
+function showSplash(force,openSync){
+ try{var oldSp=document.getElementById("splashX");if(oldSp)oldSp.remove()}catch(e){}
  var nm="";try{nm=localStorage.getItem("studyName")||""}catch(e){}
  if(nm&&!force){nav("home");return}
  var sp=el("div",null,{id:"splashX"});
@@ -2242,7 +2279,7 @@ function showSplash(force){
    sv.onclick=function(){var cfg=parseFbCfg(ta.value);if(!cfg){ta.style.borderColor="#ef6a5f";return}
     try{localStorage.setItem("fbCfg",JSON.stringify(cfg))}catch(e){}
     location.reload()};
-   cbtn.onclick=function(){panel.hidden=!panel.hidden};
+   cbtn.onclick=function(){panel.hidden=!panel.hidden};if(openSync)panel.hidden=false;
    panel.appendChild(ta);panel.appendChild(sv);cbox.appendChild(cbtn);cbox.appendChild(panel);
   }else if(!fb.uid()){
    var gi=el("button","spc-google",{textContent:"\uD83D\uDD11 Sign in with Google to sync your devices"});
@@ -2750,5 +2787,16 @@ var rest=cards.filter(function(c){return used.indexOf(c)<0});
 if(rest.length){var d=document.createElement("details");d.className="wsec";var sm=document.createElement("summary");sm.textContent="⚙ More";var bd=document.createElement("div");bd.className="wsb";d.appendChild(sm);d.appendChild(bd);rest.forEach(function(c){bd.appendChild(c)});secs.push(d)}
 secs.forEach(function(d){v.appendChild(d)});
 }catch(e){}})();</script>
-</body>
+<style id="v5css">
+#spPanel{position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:56;max-width:420px;margin:0 auto;
+ background:var(--card,#14171d);border:1px solid var(--bd,#2a2a30);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.55);
+ padding:10px;display:flex;flex-direction:column;gap:8px;max-height:min(78vh,540px);overflow:auto}
+#spPanel .sph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#spPanel .spr{display:flex;align-items:center;gap:10px;white-space:nowrap}
+@media(min-width:900px){#spPanel{left:auto;right:18px;margin:0;width:390px}}
+#spPanel .sph b{font-size:.95rem}
+#spPanel .spf{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.spbox:empty{display:none}
+.spbox iframe{width:100%;border:0;border-radius:14px;display:block;background:#000}
+</style></body>
 </html>
