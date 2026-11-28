@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="fa-build" content="20261128-1730">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta name="fa-build" content="20261128-1830">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fa Focus - Study Checklist &amp; Focus Timer</title>
@@ -237,6 +237,26 @@ window.__fb=(function(){
  };
 })();
 </script>
+<style id="v4css">
+.dvblk{background:color-mix(in srgb,var(--c,#e0af68) 32%,var(--card,#14171d))!important;border:1px solid color-mix(in srgb,var(--c,#e0af68) 70%,transparent)!important;border-left:4px solid var(--c,#e0af68)!important}
+.dvblk b{color:var(--tx,#fff)!important}
+.dvleg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.dvleg span{font-size:.7rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--c) 30%,transparent);border:1px solid var(--c);color:var(--tx)}
+.hnext{display:flex;align-items:center;gap:12px;cursor:pointer;border-left:5px solid var(--c,var(--brand))}
+.hnext .hn-t{flex:1;min-width:0}.hnext .hn-t b{display:block;font-size:1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hnext .hn-t span{font-size:.78rem;color:var(--mut)}
+.hnext .hn-w{font-size:.8rem;font-weight:600;color:var(--c,var(--brand));white-space:nowrap}
+.hnext small{display:block;font-size:.68rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+details.wsec{margin:12px 0;border:1px solid var(--bd);border-radius:18px;background:var(--card)}
+details.wsec>summary{padding:15px 16px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.wsec>summary::-webkit-details-marker{display:none}
+details.wsec>summary::after{content:"▾";color:var(--mut);transition:transform .2s}
+details.wsec[open]>summary::after{transform:rotate(180deg)}
+details.wsec>.wsb{padding:0 12px 12px}
+details.wsec .wcard{border:0;box-shadow:none;background:transparent;margin:0 0 6px;padding:8px 4px;border-top:1px solid var(--bd);border-radius:0}
+details.wsec .wcard:first-child{border-top:0}
+.throw{display:flex;gap:8px}
+</style>
 </head>
 <body>
 <main>
@@ -305,11 +325,13 @@ window.__fb=(function(){
 <button class="sbtn" id="rwReset">Reset progress to zero</button></div>
 <div class="wcard"><b>🎧 Study playlist</b><div class="srow"><input type="url" id="sPl" placeholder="https://open.spotify.com/playlist/..."></div><div class="wst" style="text-align:left">Paste a Spotify link. A button in the Stopwatch tab opens it.</div></div>
 <div class="wcard"><b>🎓 Exam countdown</b><div class="srow"><span>First exam day</span><input type="date" id="sExD"><input type="time" id="sExT"></div><div class="wst" style="text-align:left">Egypt time. Starts at 21 June 2027; change it here if the official date or time changes.</div></div>
-<div class="wcard"><b>⏰ Time blocks</b><div class="wst" style="text-align:left">The Chair Timer only runs inside these blocks (Egypt time): sit through the whole block, and take your breaks from the Stopwatch (the chair pauses while you are on break). The Stopwatch is always free. Add as many blocks as you like. You can save changes twice per day.</div>
-<div id="sBlocks"></div><button id="sAddBlk" class="sbtn">+ Add time block</button>
+<div class="wcard"><b>🌅 Your day</b><div class="wst" style="text-align:left">Choose when your day starts and when it ends (Egypt time). The Chair Timer only runs between these two times. The Stopwatch is always free. You can change this 2 times a day.</div>
+<div class="srow"><span>Day starts</span><input type="time" id="dyS"><span>Day ends</span><input type="time" id="dyE"></div>
+<div hidden><div id="sBlocks"></div><button id="sAddBlk" class="sbtn">+ Add time block</button>
 <label class="wl" hidden><input type="checkbox" id="sSep"> Use different blocks for the Stopwatch</label>
 <div id="sWBox" hidden><div class="wst" style="text-align:left">Stopwatch blocks</div><div id="sWBlocks"></div><button id="sAddWBlk" class="sbtn">+ Add stopwatch block</button></div>
-<button id="sHrSave" class="sbtn">Save time blocks</button><div class="wst" id="sHrNote" style="text-align:left"></div></div>
+</div>
+<button id="sHrSave" class="sbtn">Save my day</button><div class="wst" id="sHrNote" style="text-align:left"></div></div>
 <div class="wcard"><b>🪑 Chair Timer</b>
 <div class="srow"><span>Chances per day</span><input type="number" id="sCh" min="1" max="10"><button id="sChSave" class="sbtn">Save chances</button></div><div class="wst" id="sChNote" style="text-align:left"></div>
 <label class="wl"><input type="checkbox" id="sPOn"> Pause the timer for prayer</label>
@@ -531,7 +553,7 @@ window.__fb=(function(){
   <div class="topbar">
     <div class="texts">
       <h1>Chair Timer</h1>
-      <p>A stopwatch that runs while you're in the chair, open 5:00 AM–8:00 PM. Tap "I stood up, lost it" the moment you get up and it resets.</p>
+      <p>A stopwatch that runs while you're in the chair, open during the day hours you set in Settings. Tap "I stood up, lost it" the moment you get up and it resets.</p>
       <p class="sync-status" id="syncStatus"><span class="sdot"></span><span id="syncStatusText">Saved on this device only</span></p>
     </div>
     <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" aria-label="Sound">
@@ -1072,7 +1094,7 @@ window.__ask=ask;
 function VOL(){return typeof W!=="undefined"&&W.set?Math.max(.001,W.set.vol):1}
 function cairoParts(ms){var o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Africa/Cairo",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(ms)).forEach(function(q){o[q.type]=q.value});return o}
 function cairoMin(){var o=cairoParts(Date.now());return(+o.hour)*60+(+o.minute)}
-function logicalDay(){var o=cairoParts(Date.now()-5*36e5);return o.year+"-"+o.month+"-"+o.day}
+function logicalDay(){var o=cairoParts(Date.now());return o.year+"-"+o.month+"-"+o.day}
 function tmin(s){var a=(s||"0:0").split(":");return(+a[0])*60+(+a[1]||0)}
 function t12(s){var m=tmin(s),h=Math.floor(m/60);return(h%12||12)+":"+String(m%60).padStart(2,"0")+" "+(h<12?"AM":"PM")}
 function blocksOf(k){var s=W.set;return(k==="watch"&&s.sep)?s.wBlocks:s.blocks}
@@ -1090,37 +1112,29 @@ window.__applySettings=applySettings;
 var wOpen=null,wWarn="";
 var wOpenC=null;
 function wHours(){var oc=inWin("chair"),ch=window.__chair&&window.__chair.running();
- if(wOpenC===false&&oc&&!freeOn()){toast("⏰ A time block just started. Sit down and start the Chair Timer.");wAlarm()}
+ if(wOpenC===false&&oc&&!freeOn()){toast("⏰ Your day just started. Sit down and start the Chair Timer.");wAlarm()}
  if(wOpenC!==oc){wOpenC=oc;if(window.__chair)window.__chair.refresh()}
- if(ch&&!oc){window.__chair.chairForceFinish();toast("⏰ The time block ended. Your chair session was saved.")}
- if(ch){var me=minsToEnd("chair");if(me<=5&&wWarn!==logicalDay()+"|"+me){wWarn=logicalDay()+"|"+me;if(me===5)toast("⏰ 5 min until the block ends. Your chair session will be saved automatically.")}}}
+ if(ch&&!oc){window.__chair.chairForceFinish();toast("⏰ Your day ended. Your chair session was saved.")}
+ if(ch){var me=minsToEnd("chair");if(me<=5&&wWarn!==logicalDay()+"|"+me){wWarn=logicalDay()+"|"+me;if(me===5)toast("⏰ 5 min until your day ends. Your chair session will be saved automatically.")}}}
 function setRender(){var s=W.set;
  stgB=JSON.parse(JSON.stringify(s.blocks));stgW=JSON.parse(JSON.stringify(s.wBlocks));$("sSep").checked=false;$("sWBox").hidden=true;blkRender();
- var left=hrLeft();$("sHrNote").textContent=left>0?"Edits left today: "+left+" of 2. They reset at 5:00 AM (Egypt time).":"🔒 No edits left today. They reset at 5:00 AM (Egypt time).";
- var cl=s.chLock===logicalDay();$("sCh").disabled=cl;$("sChSave").disabled=cl;$("sChNote").textContent=cl?"🔒 Chances are locked. You can change them again after 5:00 AM (Egypt time).":"You can change the chances once per day. The lock resets at 5:00 AM (Egypt time).";
+ var left=hrLeft();$("sHrNote").textContent=left>0?"Edits left today: "+left+" of 2. They reset at midnight (Egypt time).":"🔒 No edits left today. They reset at midnight (Egypt time).";
+ var cl=s.chLock===logicalDay();$("sCh").disabled=cl;$("sChSave").disabled=cl;$("sChNote").textContent=cl?"🔒 Chances are locked. You can change them again after midnight (Egypt time).":"You can change the chances once per day. The lock resets at midnight (Egypt time).";
  $("sCh").value=s.chances;$("sPOn").checked=s.prayerOn;$("sIq").value=s.iqama;$("sPm").value=s.pmin;
  ["fajr","dhuhr","asr","maghrib","isha"].forEach(function(n){$("sP_"+n).checked=s.prayers[n]!==false});
  $("sVol").value=Math.round(s.vol*100);$("sTk").checked=s.sTick;$("sWn").checked=s.sWin;$("sMax").value=s.maxH;rwCfgRender();$("sPl").value=s.playlist||"";$("sExD").value=s.exam;$("sExT").value=s.examTime}
 var stgB=[],stgW=[];
 function hrLeft(){var s=W.set;return s.hrDay===logicalDay()?Math.max(0,2-(s.hrN||0)):2}
-function blkRow(arr,i,dis,after){var r=el("div","srow"),f=el("input",null,{type:"time",value:arr[i].from,disabled:dis}),t=el("input",null,{type:"time",value:arr[i].to,disabled:dis});
- f.onchange=function(){arr[i].from=f.value};t.onchange=function(){arr[i].to=t.value};
- r.appendChild(el("span",null,{textContent:"From"}));r.appendChild(f);r.appendChild(el("span",null,{textContent:"To"}));r.appendChild(t);
- if(arr.length>1){var x=el("button","x",{type:"button",textContent:"×",title:"Remove this block",disabled:dis});x.onclick=function(){arr.splice(i,1);after()};r.appendChild(x)}return r}
-function blkRender(){var lock=hrLeft()<=0;[["sBlocks",stgB],["sWBlocks",stgW]].forEach(function(q){var box=$(q[0]);box.innerHTML="";q[1].forEach(function(b,i){box.appendChild(blkRow(q[1],i,lock,blkRender))})});
- $("sAddBlk").disabled=lock;$("sAddWBlk").disabled=lock;$("sSep").disabled=lock;$("sHrSave").disabled=lock}
-$("sAddBlk").onclick=function(){if(hrLeft()<=0)return;stgB.push({from:"09:00",to:"12:00"});blkRender()};
-$("sAddWBlk").onclick=function(){if(hrLeft()<=0)return;stgW.push({from:"09:00",to:"12:00"});blkRender()};
-$("sSep").onchange=function(){$("sWBox").hidden=true};
+function blkRender(){var lock=hrLeft()<=0,b=stgB[0]||{from:"05:00",to:"20:00"};$("dyS").value=b.from;$("dyE").value=b.to;$("dyS").disabled=lock;$("dyE").disabled=lock;$("sHrSave").disabled=lock}
 $("sHrSave").onclick=function(){if(hrLeft()<=0)return;
- var ok=function(a){return a.length&&a.every(function(b){return b.from&&b.to&&b.from!==b.to})},sep=false;
- if(!ok(stgB)||(sep&&!ok(stgW))){toast("Each block needs a start and an end, and they can't be the same.");return}
+ var f=$("dyS").value,t=$("dyE").value;
+ if(!f||!t||f===t){toast("Pick a start and an end. They can't be the same.");return}
  var left=hrLeft()-1;
- ask("Save these time blocks? You will have "+left+" edit"+(left===1?"":"s")+" left today.",function(){var s=W.set,n=(s.hrDay===logicalDay()?(s.hrN||0):0)+1;
-  s.blocks=JSON.parse(JSON.stringify(stgB));s.sep=sep;s.wBlocks=JSON.parse(JSON.stringify(sep?stgW:stgB));s.hrDay=logicalDay();s.hrN=n;s.from=s.blocks[0].from;s.to=s.blocks[0].to;
-  wsave();setRender();wRender();if(window.__chair)window.__chair.refresh();toast("Time blocks saved. "+(2-n)+" edit"+(2-n===1?"":"s")+" left today.")})};
+ ask("Save your day: "+t12(f)+" to "+t12(t)+"? You will have "+left+" edit"+(left===1?"":"s")+" left today.",function(){var s=W.set,n=(s.hrDay===logicalDay()?(s.hrN||0):0)+1;
+  s.blocks=[{from:f,to:t}];s.sep=false;s.wBlocks=[{from:f,to:t}];s.hrDay=logicalDay();s.hrN=n;s.from=f;s.to=t;
+  wsave();setRender();wRender();if(window.__chair)window.__chair.refresh();toast("Your day is saved. "+(2-n)+" edit"+(2-n===1?"":"s")+" left today.")})};
 function sBind(id,key,conv,after){$(id).onchange=function(){W.set[key]=conv(this);wsave();if(after)after()}}
-$("sChSave").onclick=function(){var s=W.set;if(s.chLock===logicalDay())return;var v=Math.min(10,Math.max(1,parseInt($("sCh").value)||3));ask("Set chances to "+v+"? You can't change this again until 5:00 AM.",function(){s.chances=v;s.chLock=logicalDay();wsave();setRender();applySettings();toast("Chances saved and locked until 5:00 AM.")})};
+$("sChSave").onclick=function(){var s=W.set;if(s.chLock===logicalDay())return;var v=Math.min(10,Math.max(1,parseInt($("sCh").value)||3));ask("Set chances to "+v+"? You can't change this again until midnight.",function(){s.chances=v;s.chLock=logicalDay();wsave();setRender();applySettings();toast("Chances saved and locked until midnight.")})};
 sBind("sIq","iqama",function(e){return Math.max(0,Math.min(60,parseFloat(e.value)||0))},applySettings);
 sBind("sPm","pmin",function(e){return Math.max(0,Math.min(60,parseFloat(e.value)||0))},applySettings);
 sBind("sMax","maxH",function(e){return Math.max(1,parseFloat(e.value)||9)},function(){paint()});
@@ -1132,12 +1146,12 @@ $("sRstPlan").onclick=function(){$("rst").click()};
 $("sClrLog").onclick=function(){ask("Delete all stopwatch sessions?",function(){W.log=[];wsave();wRender()})};
 $("sClrChair").onclick=function(){ask("Delete all Chair Timer history (sessions, totals, longest sit)?",function(){if(window.__chair)window.__chair.resetAll();toast("Chair Timer history cleared.")})};
 $("sClrRew").onclick=function(){ask("Delete all rewards?",function(){W.rewards=[];W.seen={};wsave();rewRender()})};
-$("sDef").onclick=function(){ask("Reset all settings to defaults? Time blocks, chances and their locks stay as they are.",function(){var o=W.set;W.set=Object.assign({},DEFSET,{from:o.from,to:o.to,sep:o.sep,wFrom:o.wFrom,wTo:o.wTo,lockDay:o.lockDay,blocks:o.blocks,wBlocks:o.wBlocks,hrDay:o.hrDay,hrN:o.hrN,chances:o.chances,chLock:o.chLock,exam:o.exam,examTime:o.examTime});W.set.prayers=Object.assign({},DEFSET.prayers);wsave();setRender();applySettings();paint();if(window.__chair)window.__chair.refresh()})};
+$("sDef").onclick=function(){ask("Reset all settings to defaults? Your day hours, chances and their locks stay as they are.",function(){var o=W.set;W.set=Object.assign({},DEFSET,{from:o.from,to:o.to,sep:o.sep,wFrom:o.wFrom,wTo:o.wTo,lockDay:o.lockDay,blocks:o.blocks,wBlocks:o.wBlocks,hrDay:o.hrDay,hrN:o.hrN,chances:o.chances,chLock:o.chLock,exam:o.exam,examTime:o.examTime});W.set.prayers=Object.assign({},DEFSET.prayers);wsave();setRender();applySettings();paint();if(window.__chair)window.__chair.refresh()})};
 $("tabSet").onclick=function(){showTab("set")};
-/* ---- free mode: ignore the time blocks until 5:00 AM ---- */
-function freeRender(){var on=freeOn();["fbC"].forEach(function(i){var b=$(i);b.classList.toggle("on",on);b.textContent=on?"🔓 Free mode is ON until 5:00 AM. Tap to turn it off.":"🔒 Time blocks are active. Tap for free mode (the Chair Timer ignores the blocks today)."})}
-function setFree(on){W.set.freeDay=on?logicalDay():"";wsave();freeRender();wRender();if(window.__chair)window.__chair.refresh();toast(on?"Free mode is on until 5:00 AM.":"Free mode is off. The time blocks are active again.")}
-function freeTap(){if(freeOn())setFree(false);else ask("Turn on free mode? The time blocks are ignored until 5:00 AM.",function(){setFree(true)})}
+/* ---- free mode: ignore the time blocks until midnight ---- */
+function freeRender(){var on=freeOn();["fbC"].forEach(function(i){var b=$(i);b.classList.toggle("on",on);b.textContent=on?"🔓 Free mode is ON until midnight. Tap to turn it off.":"🔒 Your day hours are active. Tap for free mode (the Chair Timer ignores the blocks today)."})}
+function setFree(on){W.set.freeDay=on?logicalDay():"";wsave();freeRender();wRender();if(window.__chair)window.__chair.refresh();toast(on?"Free mode is on until midnight.":"Free mode is off. Your day hours are active again.")}
+function freeTap(){if(freeOn())setFree(false);else ask("Turn on free mode? Your day hours are ignored until midnight.",function(){setFree(true)})}
 $("fbC").onclick=freeTap;
 function plRender(){var u=W.set.playlist||"",a=$("wPl"),ok=/^https:\/\/open\.spotify\.com\//.test(u);a.hidden=!ok;if(ok)a.href=u}
 $("sPl").onchange=function(){var v=this.value.trim().split("?")[0];if(v&&!/^https:\/\/open\.spotify\.com\//.test(v)){toast("Please paste a link that starts with https://open.spotify.com/");this.value=W.set.playlist||"";return}W.set.playlist=v;this.value=v;wsave();plRender()};
@@ -2095,6 +2109,7 @@ home.innerHTML=
   '<div class="hstat"><b id="hsStudy">0m</b><span>🧠 studied today</span></div>'+
   '<div class="hstat"><b id="hsChair">0m</b><span>🪑 in chair today</span></div>'+
  '</div>'+
+ '<div class="hcard hnext" id="hNext" hidden></div>'+
  '<div class="hcard"><h3 id="hTTitle">Today</h3><div class="hsub" id="hTSub"></div>'+
   '<div class="hpbar"><i id="hTBar"></i></div><div id="hTList"></div>'+
   '<button class="hopen" id="hTOpen">Open today&#39;s tasks →</button></div>'+
@@ -2167,6 +2182,18 @@ document.getElementById("hTOpen").onclick=function(){nav("plan");var e=document.
 document.getElementById("hqBl").onclick=function(){nav("bl")};
 document.getElementById("hqWk").onclick=function(){nav("wk")};
 document.getElementById("hqFo").onclick=function(){nav("timer")};
+function hf(x){var h=Math.floor(x/60);return(h%12||12)+':'+String(x%60).padStart(2,'0')+' '+(h<12?'AM':'PM')}
+function homeNext(){try{var c=document.getElementById("hNext");if(!c)return;
+ var now=new Date(),m=now.getHours()*60+now.getMinutes(),arr=((window.__getP&&window.__getP().blocks&&window.__getP().blocks[TODAY])||[]).filter(function(b){return !b.done&&b.e>m}).sort(function(a,b){return a.s-b.s}),b=arr[0];
+ c.hidden=false;
+ if(!b){c.style.removeProperty("--c");c.innerHTML='<div class="hn-t"><small>Next up</small><b>Nothing else scheduled today</b><span>Open the Schedule to plan more.</span></div>';return}
+ var col=window.calColor&&window.calColor(b.text);if(col)c.style.setProperty("--c",col);else c.style.removeProperty("--c");
+ var w=b.s<=m?"Now":(b.s-m<60?"in "+(b.s-m)+" min":"in "+Math.floor((b.s-m)/60)+"h "+((b.s-m)%60)+"m");
+ c.innerHTML='<div class="hn-t"><small>Next up</small><b></b><span>'+hf(b.s)+' – '+hf(b.e)+'</span></div><div class="hn-w">'+w+'</div>';
+ c.querySelector("b").textContent=b.text||"Block";
+ c.onclick=function(){nav("wk")}}catch(e){}}
+var _hr0=homeRender;homeRender=function(){_hr0();homeNext()};
+setInterval(function(){if(!home.hidden)homeNext()},60000);
 var _paint=paint;paint=function(){_paint();if(!home.hidden)homeRender()};
 
 /* ---- settings: account & sync card ---- */
@@ -2411,11 +2438,15 @@ function shift(d){
  dvRender();setTimeout(dvScrollNow,60)}
 
 /* ---- build skeleton ---- */
+var CALX={biolog:"#9ece6a",histor:"#ff9e64",geograph:"#2ac3de",philosoph:"#e58fe0",logic:"#e58fe0",french:"#f6a5c0",german:"#f6a5c0",italian:"#f6a5c0",second:"#f6a5c0"};
+function calColor(t){var k=subj(t);if(k)return SUB[k];t=(t||"").toLowerCase();for(var x in CALX)if(t.indexOf(x)>=0)return CALX[x];return null}
+window.calColor=calColor;window.__getP=function(){return P};
 function dvBuild(){
  if(built)return;
  var v=$("viewDay");
  v.innerHTML='<div class="dvbar"><button id="dvPrev" class="sbtn">‹</button><div id="dvTitle"></div><button id="dvNext" class="sbtn">›</button><button id="dvToday" class="sbtn">Today</button></div>'+
  '<div class="dvsub"><input type="date" id="dvDate"><button id="dvNowBtn" class="sbtn">Now</button><button id="dvImpBtn" class="sbtn">📥 From backlog</button><span id="dvSum"></span></div>'+
+ '<div class="dvleg" id="dvLeg"><span style="--c:#7aa2f7">Math</span><span style="--c:#bb9af7">Physics</span><span style="--c:#73daca">Chemistry</span><span style="--c:#e0af68">English</span><span style="--c:#f7768e">Arabic</span><span style="--c:#9ece6a">Biology</span><span style="--c:#ff9e64">History</span><span style="--c:#2ac3de">Geography</span></div>'+
  '<div class="dvmain"><div class="dvv" id="dvViews"></div><div class="dvscroll" id="dvScroll"><div class="dvinner" id="dvInner">'+
  '<div class="dvcorner"></div><div class="dvhead" id="dvHead"></div>'+
  '<div class="dvgut" id="dvGut"></div><div class="dvbody" id="dvBody"></div>'+
@@ -2468,7 +2499,7 @@ function dvRender(){
    e.className="dvblk"+(b.done?" done":"");
    e.style.top=(b.s/15*RH)+"px";
    e.style.height=Math.max(RH-2,(b.e-b.s)/15*RH-2)+"px";
-   var k=subj(b.text);if(k)e.style.setProperty("--c",SUB[k]);
+   var cc=calColor(b.text);if(cc)e.style.setProperty("--c",cc);
    e.innerHTML="<b></b><small></small>";
    e.querySelector("b").textContent=b.text||"Block";
    e.querySelector("small").textContent=t12(b.s)+" – "+t12(b.e)+(b.done?" ✓":"");
@@ -2707,5 +2738,17 @@ if(set){
 mark();
 })();
 </script>
+<script>(function(){try{
+var v=document.getElementById("viewSet");if(!v)return;
+var groups=[["👤 Account & sync",/^acc$/,0],["🎨 Look & sound",/theme|sound/i,0],["🌅 Your day",/your day/i,1],["⏱ Timers",/chair timer|long break/i,0],["📚 Study",/planning|playlist|exam/i,0],["🧹 Reset",/reset/i,0]];
+var cards=[].slice.call(v.children).filter(function(c){return c.classList&&c.classList.contains("wcard")});
+var used=[],secs=[];
+groups.forEach(function(g){var d=document.createElement("details");d.className="wsec";if(g[2])d.open=true;var sm=document.createElement("summary");sm.textContent=g[0];var bd=document.createElement("div");bd.className="wsb";d.appendChild(sm);d.appendChild(bd);
+ cards.forEach(function(c){if(used.indexOf(c)>=0)return;var b=c.querySelector("b"),t=c.id==="accCard"?"acc":(b?b.textContent:"");if(g[1].test(t)){bd.appendChild(c);used.push(c)}});
+ if(bd.children.length){if(bd.children.length===1){var tt=bd.firstChild.querySelector('b,h3,h2');if(tt)tt.style.display='none'}secs.push(d)}});
+var rest=cards.filter(function(c){return used.indexOf(c)<0});
+if(rest.length){var d=document.createElement("details");d.className="wsec";var sm=document.createElement("summary");sm.textContent="⚙ More";var bd=document.createElement("div");bd.className="wsb";d.appendChild(sm);d.appendChild(bd);rest.forEach(function(c){bd.appendChild(c)});secs.push(d)}
+secs.forEach(function(d){v.appendChild(d)});
+}catch(e){}})();</script>
 </body>
 </html>
